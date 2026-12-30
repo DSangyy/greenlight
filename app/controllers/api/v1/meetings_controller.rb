@@ -128,7 +128,7 @@ module Api
       def authorized_to_start_meeting?(settings)
         settings['glAnyoneCanStart'] == 'true' ||
           @room.user_id == current_user&.id ||
-          current_user&.shared_rooms&.include?(@room) ||
+          (current_user&.shared_rooms&.include?(@room) && (current_user&.role&.name == 'Administrator' || current_user&.super_admin?)) ||
           access_code_validator(access_code: settings['glModeratorAccessCode'])
       end
 
