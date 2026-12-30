@@ -101,7 +101,7 @@ export default function Room() {
                 variant="brand"
                 className="start-meeting-btn"
                 onClick={startMeeting.mutate}
-                disabled={startMeeting.isLoading}
+                disabled={startMeeting.isLoading || currentUser?.role.name != 'Administrator' || currentUser?.role.name != 'SuperAdmin'}
               >
                 {startMeeting.isLoading && <Spinner className="me-2" />}
                 { room?.online ? (
